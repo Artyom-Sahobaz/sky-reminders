@@ -25,6 +25,23 @@ On first run a welcome window asks the person to **Continue with Google**. After
 tray (balloon icon by the clock). Right-click it for *Sync now*, *Test a reminder*, *Settings* and *Quit*.
 It starts with Windows unless that is turned off in Settings.
 
+### On a Mac
+
+Same steps in Terminal (Node.js from nodejs.org or `brew install node`):
+
+```
+git clone https://github.com/Artyom-Sahobaz/sky-reminders.git
+cd sky-reminders
+npm install
+cp src/oauth-config.example.json src/oauth-config.json   # then fill it in
+npm start
+```
+
+The balloon sits in the menu bar at the top right; click it for the menu. Reminders show on every
+Space and over full-screen apps. Sign-ins are stored in the macOS Keychain (the first time, macOS may
+ask to allow access: click *Always Allow*). "Start with Windows" has no effect on a Mac when run with
+`npm start`; to start it at login, keep a Terminal window with `npm start` or add it to Login Items yourself.
+
 ## Sign-in setup (`src/oauth-config.json`)
 
 This file holds the sign-in app IDs every install uses. It is **not committed** because it holds the Google

@@ -43,7 +43,7 @@ function encodePng(size, rgba) {
   ]);
 }
 
-function makeTrayIcon(size = 32) {
+function makeTrayIcon(size = 32, scaleFactor = 1) {
   const px = Buffer.alloc(size * size * 4);
   const S = 4; // supersample for smooth edges
   const stripes = [
@@ -85,7 +85,7 @@ function makeTrayIcon(size = 32) {
       }
     }
   }
-  return nativeImage.createFromBuffer(encodePng(size, px));
+  return nativeImage.createFromBuffer(encodePng(size, px), { scaleFactor });
 }
 
 module.exports = { makeTrayIcon };

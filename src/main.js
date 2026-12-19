@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const { getUpcomingEvents, icalKey } = require('./calendar');
 const { makeTrayIcon } = require('./icon');
+const IS_MAC = process.platform === 'darwin';
 const { VEHICLES, VEHICLE_KEYS } = require('./vehicles');
 const STYLES = ['mix', 'classic', ...VEHICLE_KEYS];
 const PROVIDERS = { google: require('./google'), microsoft: require('./microsoft') };
@@ -153,6 +154,8 @@ function createOverlay() {
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });
   overlay.setAlwaysOnTop(true, 'screen-saver');
+  // macOS: keep reminders visible on every Space and over full-screen apps.
+  if (IS_MAC) overlay.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   overlay.setIgnoreMouseEvents(true, { forward: true });
   overlay.loadFile(path.join(__dirname, 'overlay.html'));
   overlay.webContents.on('did-finish-load', () => {
@@ -383,6 +386,8 @@ function testReminder(style, accountKey) {
 }
 
 function applyLoginItem() {
+  // macOS ignores path/args, so an unpackaged run would open a bare Electron at login. Skip it there.
+  if (IS_MAC && !app.isPackaged) return;
   const opts = { openAtLogin: !!settings.launchAtLogin };
   if (!app.isPackaged) {
     opts.path = process.execPath;
@@ -517,10 +522,11 @@ function openWelcome() {
 
 // ---------- boot ----------
 app.whenReady().then(() => {
-  app.setAppUserModelId('com.skyreminders.app');
+  if (IS_MAC) app.dock?.hide(); // menu-bar app, no Dock icon
+  else app.setAppUserModelId('com.skyreminders.app');
   loadAccounts();
-  tray = new Tray(makeTrayIcon(32));
-  tray.on('click', () => tray.popUpContextMenu());
+  tray = new Tray(IS_MAC ? makeTrayIcon(36, 2) : makeTrayIcon(32));
+  if (!IS_MAC) tray.on('click', () => tray.popUpContextMenu()); // macOS opens the menu on click by itself
   tray.on('double-click', openSettings);
   updateTray();
   applyLoginItem();
