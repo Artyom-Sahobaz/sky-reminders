@@ -523,7 +523,7 @@ function openWelcome() {
 // ---------- boot ----------
 app.whenReady().then(() => {
   if (IS_MAC) app.dock?.hide(); // menu-bar app, no Dock icon
-  else app.setAppUserModelId('com.skyreminders.app');
+  else app.setAppUserModelId(app.isPackaged ? 'com.linkform.reminders' : 'com.skyreminders.app'); // dev id kept so its startup entry stays the same
   loadAccounts();
   tray = new Tray(IS_MAC ? makeTrayIcon(36, 2) : makeTrayIcon(32));
   if (!IS_MAC) tray.on('click', () => tray.popUpContextMenu()); // macOS opens the menu on click by itself
