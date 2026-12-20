@@ -1,8 +1,10 @@
-// Google sign-in + Google Calendar API (read-only). Works for Gmail and Workspace accounts.
+// Google sign-in + Google Calendar API (we only ever read). Works for Gmail and Workspace accounts.
 const { findMeetingLink, cleanDescription, LOOKAHEAD_MS } = require('./calendar');
 const { loopbackSignIn, postForm, jwtClaims } = require('./oauth');
 
-const SCOPES = ['openid', 'email', 'https://www.googleapis.com/auth/calendar.readonly'];
+// calendar.events is the calendar scope LinkForm's verified Google app already has, so sign-in shows no
+// 'unverified app' warning. The app only reads with it.
+const SCOPES = ['openid', 'email', 'https://www.googleapis.com/auth/calendar.events'];
 const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const API = 'https://www.googleapis.com/calendar/v3';
@@ -82,8 +84,13 @@ function toReminderEvent(ev) {
 // Events from the account's own calendars (primary + ones it owns), not colleagues' calendars it can see.
 async function getAccountEvents(account, creds) {
   const token = await accessToken(account, creds);
-  const list = await api(token, '/users/me/calendarList?minAccessRole=owner&maxResults=250');
-  const cals = (list.items || []).filter((c) => c.primary || (c.selected && !c.hidden && !c.deleted));
+  // calendarList needs a wider scope than calendar.events; accounts signed in with it fall back to the main calendar.
+  let cals = [{ id: 'primary' }];
+  try {
+    const list = await api(token, '/users/me/calendarList?minAccessRole=owner&maxResults=250');
+    const own = (list.items || []).filter((c) => c.primary || (c.selected && !c.hidden && !c.deleted));
+    if (own.length) cals = own;
+  } catch {}
   const now = Date.now();
   const q = new URLSearchParams({
     singleEvents: 'true',

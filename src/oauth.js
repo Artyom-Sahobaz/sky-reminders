@@ -12,9 +12,9 @@ function cancelSignIn() {
 
 const b64url = (buf) => buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-const page = (ok, msg) => `<!doctype html><meta charset="utf-8"><title>Sky Reminders</title>
+const page = (ok, msg) => `<!doctype html><meta charset="utf-8"><title>LinkForm Reminders</title>
 <body style="font-family:Segoe UI,system-ui,sans-serif;background:#fdf6ec;color:#2b2d42;display:grid;place-items:center;height:100vh;margin:0">
-<div style="text-align:center"><div style="font-size:56px">${ok ? '🎈' : '😕'}</div><h2>${msg}</h2><p>You can close this tab and go back to Sky Reminders.</p></div></body>`;
+<div style="text-align:center"><div style="font-size:56px">${ok ? '🎈' : '😕'}</div><h2>${msg}</h2><p>You can close this tab and go back to LinkForm Reminders.</p></div></body>`;
 
 // Listens on both 127.0.0.1 and ::1 (same port) so "localhost" works whichever one the browser picks.
 function listenLoopback(handler) {

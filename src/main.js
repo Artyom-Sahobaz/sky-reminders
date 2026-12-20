@@ -190,7 +190,7 @@ function openSettings() {
   settingsWin = new BrowserWindow({
     width: 560,
     height: 720,
-    title: 'Sky Reminders by FlowVA',
+    title: 'LinkForm Reminders',
     autoHideMenuBar: true,
     backgroundColor: '#fdf6ec',
     icon: makeTrayIcon(64),
@@ -332,7 +332,7 @@ function updateTray() {
     : settings.icalUrls.length || accounts.length
       ? 'Nothing coming up soon'
       : 'Sign in to connect your calendar';
-  tray.setToolTip(`Sky Reminders by FlowVA\n${nextLabel}`);
+  tray.setToolTip(`LinkForm Reminders\n${nextLabel}`);
   tray.setContextMenu(
     Menu.buildFromTemplate([
       { label: nextLabel, enabled: false },
@@ -375,7 +375,7 @@ function testReminder(style, accountKey) {
     location: 'Google Meet',
     description: 'This is a test reminder.\nClick Join to open the meeting link.',
     link: 'https://meet.google.com/',
-    organizer: 'Sky Reminders',
+    organizer: 'LinkForm Reminders',
     attendees: ['You', 'Your team'],
     leadMin: lead,
     style,
@@ -510,7 +510,7 @@ function openWelcome() {
     width: 480,
     height: 640,
     resizable: false,
-    title: 'Welcome to Sky Reminders by FlowVA',
+    title: 'Welcome to LinkForm Reminders',
     autoHideMenuBar: true,
     backgroundColor: '#fdf6ec',
     icon: makeTrayIcon(64),
