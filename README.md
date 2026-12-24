@@ -1,4 +1,4 @@
-# Sky Reminders
+# LinkForm Reminders
 
 A small Windows tray app by Flow Virtual Assistant. Before each Google Calendar meeting, a little vehicle brings
 the reminder onto your screen: a plane, jet, biplane, helicopter or hot-air balloon in the sky, or a car,
