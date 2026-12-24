@@ -9,7 +9,8 @@ bicycle, scooter or sailboat along the bottom. Click it to see the details and *
 - **Double-click**: snooze for 2 minutes. **Cancel**: no more reminders for that meeting.
 - Finds Google Meet, Zoom, Teams, Webex and Whereby links.
 - Skips all-day events, declined meetings and "working location" entries.
-- Read-only. Sign-ins are stored on the computer, encrypted with the Windows user account.
+- Only reads your calendar and never changes it. (Google's `calendar.events` permission also allows edits, but the app makes none.)
+- Sign-ins are stored on the computer, encrypted with the Windows user account.
 
 ## Run it
 
