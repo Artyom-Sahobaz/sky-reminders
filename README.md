@@ -30,7 +30,7 @@ It starts with Windows unless that is turned off in Settings.
 Same steps in Terminal (Node.js from nodejs.org or `brew install node`):
 
 ```
-git clone https://github.com/Artyom-Sahobaz/sky-reminders.git
+git clone https://github.com/sahobazbinsadat/sky-reminders.git
 cd sky-reminders
 npm install
 cp src/oauth-config.example.json src/oauth-config.json   # then fill it in
@@ -58,7 +58,7 @@ A provider with an empty `clientId` has its button hidden. Step-by-step Google i
 While the Google app's audience is **Internal**, only accounts in that Google Workspace can sign in. To let
 anyone sign in, switch it to **External** and submit it for Google's verification; that needs a homepage and
 privacy policy on a domain you control. They live in [docs/](docs/) and are served by GitHub Pages:
-https://artyom-sahobaz.github.io/sky-reminders/ and https://artyom-sahobaz.github.io/sky-reminders/privacy.html.
+https://sahobazbinsadat.github.io/sky-reminders/ and https://sahobazbinsadat.github.io/sky-reminders/privacy.html.
 
 People can also connect a calendar without signing in, by pasting its *secret iCal address* in Settings.
 

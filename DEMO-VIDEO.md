@@ -17,7 +17,7 @@ Length: 2–3 minutes. No voice-over needed; on-screen actions are enough. Recor
 
 ## Shots, in order
 
-1. **Homepage** (10 s): open https://artyom-sahobaz.github.io/sky-reminders/ in the browser. Scroll slowly to
+1. **Homepage** (10 s): open https://sahobazbinsadat.github.io/sky-reminders/ in the browser. Scroll slowly to
    show "What Sky Reminders does with your calendar" and the Privacy Policy link.
 2. **Start the app** (10 s): start Sky Reminders. The *Welcome to Sky Reminders by FlowVA* window appears.
 3. **Sign-in and consent** (40 s), the most important part:
